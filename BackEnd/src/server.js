@@ -16,8 +16,12 @@ const app = express();
 
 app.use(express.json());
 
-app.use(cors({origin:"http://localhost:5173"}));
+// app.use(cors({origin:"http://localhost:5173"}));
+app.use(cors());
 
+app.get("/", (req, res) => {
+    res.send("Backend đang chạy ngon lành! 🚀");
+})
 app.use("/api/tasks",tasksRouter)
 connectDB().then(()=>{
 app.listen(PORT,()=>{
